@@ -3,11 +3,12 @@
   const $ = (id) => document.getElementById(id);
   const WISHES = window.WISHES, GROUPS = window.ROLE_GROUPS, Cards = window.Cards;
 
-  /* Nhạc xuân, xếp theo lượt xem trên YouTube (tra ngày 27/12/2026). Đổi thứ tự ở đây nếu muốn bài khác phát trước. */
+  /* Nhạc xuân: chọn các bài không gắn nhãn hàng, xếp theo lượt xem YouTube (tra ngày 27/12/2026).
+     Đổi thứ tự ở đây nếu muốn bài khác phát trước. */
   const TRACKS = [
-    { id: "kDmOOj5Y0DI", title: "Chuyện Cũ Bỏ Qua · Bích Phương" },
-    { id: "vTJdVE_gjI0", title: "Đi Về Nhà · Đen x JustaTee" },
-    { id: "gOtfJ151ue4", title: "Tết Đong Đầy · KHOA x Kay Trần x Duck V" }
+    { id: "gOtfJ151ue4", title: "Tết Đong Đầy · KHOA x Kay Trần x Duck V" },
+    { id: "YGhE2HZ8g8M", title: "Tết Này Con Sẽ Về · Bùi Công Nam" },
+    { id: "dAdf1yofqmg", title: "Ngày Tết Quê Em · V.Music, Ái Phương, Bảo Anh" }
   ];
 
   const XH = ["Thầy", "Cô", "Anh", "Chị", "Bạn", "Em", "Chú", "Bác"];
@@ -22,7 +23,9 @@
     wishText: $("wishText"), counter: $("counter"), toast: $("toast"),
     layouts: $("layouts"), palettes: $("palettes"), result: $("result")
   };
-  let logo = null, blob = null, seq = 0;
+  let logo = null, dataUrl = "", seq = 0, dirty = true, pending = Promise.resolve();
+  const viewer = $("viewer");
+  const IN_APP = /FBAN|FBAV|FB_IAB|Instagram|Zalo|Line\/|MicroMessenger|TikTok|musical_ly/i.test(navigator.userAgent);
 
   /* ---------- xử lý chữ ---------- */
   const strip = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -89,27 +92,44 @@
   }
   const STATIC_TEXT = "ĐẠI HỌC LẠC HỒNG CHUYẾN XE VỀ TẾT LHU 2027 Chúc Mừng Năm Mới LHU đưa đón, Tết trọn vẹn sum vầy XUÂN ĐINH MÙI VÉ GHẾ GA ĐẾN NHÀ KHỞI HÀNH LỘC Gửi";
 
-  async function draw() {
+  /* Vẽ thiệp. Ảnh xem trước dùng data URL để nhấn giữ lưu được trong mọi trình duyệt. */
+  function draw() {
     const token = ++seq, d = current();
+    clearTimeout(drawTimer); dirty = true;
     el.badge.hidden = !d.sample;
     el.wishText.textContent = `Gửi ${d.xh} ${d.name}. ${d.wish}`;
     el.counter.textContent = `Mẫu thiệp ${state.layout * 10 + state.palette + 1}/100 · Lời chúc ${d.no}/100`;
     el.img.alt = `Thiệp chúc Tết gửi ${d.xh} ${d.name}`;
     markPickers();
-    await fontsReady(STATIC_TEXT + d.name + d.role + d.wish + d.xh);
-    if (token !== seq) return;
-    Cards.render(el.canvas, state.layout, state.palette, d, 1, logo);
-    el.canvas.toBlob((b) => {
-      if (token !== seq || !b) return;
-      blob = b;
-      const old = el.img.src, url = URL.createObjectURL(b);
-      el.img.src = url;
-      if (old && old.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(old), 1500);
-    }, "image/png");
-    drawThumbs(d);
+    pending = fontsReady(STATIC_TEXT + d.name + d.role + d.wish + d.xh).then(() => {
+      if (token !== seq) return pending;
+      let url = "";
+      try {
+        Cards.render(el.canvas, state.layout, state.palette, d, 1, logo);
+        url = el.canvas.toDataURL("image/png");
+      } catch (e) { console.error(e); }
+      if (url && url.length > 1000) {
+        dataUrl = url; dirty = false;
+        el.img.src = url;
+        el.img.classList.remove("pop"); void el.img.offsetWidth; el.img.classList.add("pop");
+      }
+      drawThumbs(d);
+    });
+    return pending;
   }
   let drawTimer;
-  function drawSoon() { clearTimeout(drawTimer); drawTimer = setTimeout(draw, 220); }
+  function drawSoon() { dirty = true; clearTimeout(drawTimer); drawTimer = setTimeout(draw, 220); }
+  function toBlob(url) {
+    const bin = atob(url.split(",")[1]), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: "image/png" });
+  }
+  /* Bảo đảm ảnh tải về luôn khớp với tên, lời chúc và mẫu đang chọn */
+  async function freshImage() {
+    if (dirty) await draw();
+    if (dirty) await pending;
+    return dataUrl;
+  }
 
   let thumbTimer;
   function drawThumbs(d) {
@@ -222,13 +242,27 @@
     const d = current();
     return `Gửi ${d.xh} ${d.name},\n${d.wish}\n\nLHU đưa đón, Tết trọn vẹn sum vầy.\n#ChuyenXeVeTetLHU2027`;
   }
-  $("btnDownload").addEventListener("click", () => {
-    if (!validate() || !blob) return;
-    const a = document.createElement("a"), url = URL.createObjectURL(blob);
-    a.href = url; a.download = fileName();
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast("Đã tải thiệp về máy");
+  function showViewer(url) {
+    $("viewerImg").src = url; viewer.hidden = false;
+    $("viewerClose").focus();
+  }
+  $("viewerClose").addEventListener("click", () => { viewer.hidden = true; });
+  viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.hidden = true; });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") viewer.hidden = true; });
+
+  $("btnDownload").addEventListener("click", async () => {
+    if (!validate()) return;
+    const url = await freshImage();
+    if (!url) { toast("Chưa tạo được ảnh, bạn thử lại nhé"); return; }
+    if (IN_APP) { showViewer(url); return; }
+    try {
+      const href = URL.createObjectURL(toBlob(url));
+      const a = document.createElement("a");
+      a.href = href; a.download = fileName(); a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 10000);
+      toast("Đã tải thiệp về máy");
+    } catch (e) { showViewer(url); }
   });
   const btnShare = $("btnShare");
   try {
@@ -236,10 +270,14 @@
     if (navigator.canShare && navigator.canShare({ files: [probe] })) btnShare.hidden = false;
   } catch (e) { /* trình duyệt không hỗ trợ chia sẻ tệp */ }
   btnShare.addEventListener("click", async () => {
-    if (!validate() || !blob) return;
+    if (!validate()) return;
+    const url = await freshImage();
+    if (!url) return;
     try {
-      await navigator.share({ files: [new File([blob], fileName(), { type: "image/png" })], text: caption() });
-    } catch (e) { /* người dùng đóng bảng chia sẻ */ }
+      await navigator.share({ files: [new File([toBlob(url)], fileName(), { type: "image/png" })], text: caption() });
+    } catch (e) {
+      if (e && e.name !== "AbortError") showViewer(url);
+    }
   });
   $("btnCopy").addEventListener("click", async () => {
     const text = caption();
@@ -258,21 +296,30 @@
   const logoProbe = new Image();
   logoProbe.onload = () => {
     logo = logoProbe;
-    $("logoImg").src = logoProbe.src; $("logoImg").hidden = false; $("wordmark").hidden = true;
     draw();
   };
   logoProbe.src = "assets/logo-lhu.png";
 
-  /* ---------- cánh hoa rơi ---------- */
+  /* ---------- hoa mai, hoa đào rơi ---------- */
   (function () {
-    const box = $("petals"), n = window.innerWidth < 600 ? 10 : 18;
+    const box = $("petals");
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const n = calm ? 8 : window.innerWidth < 600 ? 18 : 32;
+    const kinds = ["flower flower--mai", "petal", "flower flower--dao", "petal petal--dao", "petal petal--soft", "flower flower--mai", "petal"];
     for (let i = 0; i < n; i++) {
-      const s = document.createElement("span");
-      s.style.left = Math.random() * 100 + "%";
-      s.style.animationDuration = 9 + Math.random() * 10 + "s";
-      s.style.animationDelay = -Math.random() * 18 + "s";
-      s.style.setProperty("--drift", (Math.random() * 160 - 60).toFixed(0) + "px");
-      box.appendChild(s);
+      const s = document.createElement("span"), f = document.createElement("i");
+      const kind = kinds[i % kinds.length], flower = kind.startsWith("flower");
+      f.className = kind;
+      const dur = (calm ? 18 : 9) + Math.random() * 11;
+      s.style.left = (Math.random() * 104 - 2).toFixed(1) + "%";
+      s.style.setProperty("--d", dur.toFixed(1) + "s");
+      s.style.animationDelay = (-Math.random() * dur).toFixed(1) + "s";
+      s.style.setProperty("--drift", (Math.random() * 220 - 90).toFixed(0) + "px");
+      f.style.setProperty("--s", (flower ? 18 + Math.random() * 14 : 11 + Math.random() * 9).toFixed(0) + "px");
+      f.style.setProperty("--w", (2.2 + Math.random() * 2.6).toFixed(1) + "s");
+      f.style.setProperty("--o", (0.7 + Math.random() * 0.3).toFixed(2));
+      f.style.animationDelay = (-Math.random() * 4).toFixed(1) + "s";
+      s.appendChild(f); box.appendChild(s);
     }
   })();
 

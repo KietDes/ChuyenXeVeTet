@@ -24,13 +24,13 @@ rồi vào http://localhost:8765
 
 ## Đưa lên mạng
 
-Trang chỉ gồm tệp tĩnh. Với GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root.
+Trang chỉ gồm tệp tĩnh, chạy trên GitHub Pages: https://kietdes.github.io/ChuyenXeVeTet/
 
 ## Chỉnh sửa nhanh
 
 | Muốn đổi | Sửa ở |
 |---|---|
-| Logo trường | Đặt tệp `assets/logo-lhu.png` (nền trong), trang và thiệp tự hiện logo |
+| Logo trường | Thay tệp `assets/logo-lhu.png` (nền trong) |
 | Bài nhạc, thứ tự phát | Mảng `TRACKS` đầu tệp `js/app.js` |
 | Lời chúc | `js/wishes.js` (`{x}` là cách xưng hô, `{X}` viết hoa đầu câu) |
 | Màu, bố cục thiệp | `PALETTES` và `LAYOUTS` trong `js/cards.js` |

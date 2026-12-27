@@ -30,17 +30,17 @@ window.WISHES = {
     "Chúc {x} xuân mới giọng luôn khỏe, tâm luôn vui, học trò ngày càng tiến bộ và gia đình luôn là điểm tựa bình yên."
   ],
   chuyenvien: [
-    "Cảm ơn {x} đã lặng lẽ giữ cho mọi việc ở Lạc Hồng vận hành trơn tru suốt một năm. Chúc {x} và gia đình một cái Tết trọn vẹn sum vầy.",
-    "Sau mỗi sự kiện thành công là rất nhiều việc không tên của {x}. Chúc {x} năm Đinh Mùi sức khỏe dồi dào, công việc hanh thông.",
+    "Mọi việc ở Lạc Hồng vận hành trơn tru suốt một năm là nhờ sự chu toàn của {x}. Chúc {x} và gia đình một cái Tết trọn vẹn sum vầy.",
+    "Sau mỗi sự kiện thành công của trường luôn có phần đóng góp chu đáo của {x}. Chúc {x} năm Đinh Mùi sức khỏe dồi dào, công việc hanh thông.",
     "Một năm hồ sơ, kế hoạch và hạn chót đã khép lại. Chúc {x} Tết này tắt máy tính thật sớm, về nhà thật vui.",
     "Cảm ơn {x} vì những lần hỗ trợ sinh viên và đồng nghiệp tận tình, chu đáo. Chúc {x} năm mới bình an, vạn sự như ý.",
     "Trường chạy đều mỗi ngày là nhờ những người tận tụy như {x}. Chúc {x} xuân mới an khang, gia đình hạnh phúc, niềm vui đong đầy.",
     "Chúc {x} năm Đinh Mùi việc đâu ra đấy, thư đến là xong, họp ngắn mà hiệu quả, và ngày nào cũng tan làm đúng giờ.",
     "{X} chăm chút từng việc nhỏ để Lạc Hồng làm được việc lớn. Chúc {x} cùng gia đình đón một mùa xuân ấm áp, đủ đầy.",
     "Cảm ơn {x} đã luôn có mặt khi mọi người cần. Tết này mong {x} được nghỉ ngơi trọn vẹn và nhận lại thật nhiều yêu thương.",
-    "Một năm tận tâm sau những cánh cửa phòng ban. Chúc {x} năm mới sức khỏe bền bỉ, tinh thần phơi phới, tài lộc dồi dào.",
+    "Một năm tận tâm với công việc, hết lòng với đồng nghiệp và sinh viên. Chúc {x} năm mới sức khỏe bền bỉ, tinh thần phơi phới, tài lộc dồi dào.",
     "Chúc {x} Tết này về nhà trọn vẹn, năm mới thêm nhiều niềm vui trong công việc và thêm nhiều thời gian cho người thân.",
-    "Những việc thầm lặng của {x} làm nên một Lạc Hồng chu đáo. Chúc {x} xuân Đinh Mùi an lành, hạnh phúc và may mắn."
+    "Sự tận tâm của {x} làm nên một Lạc Hồng chu đáo và chuyên nghiệp. Chúc {x} xuân Đinh Mùi an lành, hạnh phúc và may mắn."
   ],
   sinhvien: [
     "Một năm học hành chăm chỉ rồi, giờ về nhà thôi {x}. Chúc {x} Tết này ăn cơm mẹ nấu thật no, ngủ thật ngon và sum vầy trọn vẹn.",
@@ -83,28 +83,28 @@ window.WISHES = {
     "Lạc Hồng gửi {x} một lời chúc từ nơi mình từng gắn bó: Tết trọn vẹn, xuân an vui, cả năm đủ đầy."
   ],
   baove: [
-    "Cảm ơn {x} đã giữ bình yên cho mái trường suốt một năm, cả ngày lẫn đêm. Chúc {x} và gia đình một cái Tết trọn vẹn sum vầy.",
-    "Cổng trường mỗi sáng luôn có nụ cười của {x}. Chúc {x} năm Đinh Mùi sức khỏe dồi dào, gia đình ấm êm, hạnh phúc.",
-    "Mưa nắng gì {x} cũng có mặt để thầy trò yên tâm dạy và học. Lạc Hồng biết ơn {x} và chúc {x} xuân mới an khang.",
-    "Những ca trực thầm lặng của {x} làm nên một ngôi trường an toàn. Chúc {x} Tết này vui trọn bên người thân.",
-    "Cảm ơn {x} vì từng lần dắt xe giúp, từng lời nhắc nhở ân cần với sinh viên. Chúc {x} năm mới bình an, vạn sự như ý.",
-    "{X} trông giữ trường như trông giữ nhà mình. Chúc {x} cùng gia đình đón xuân đủ đầy, năm mới thật nhiều sức khỏe.",
-    "Chúc {x} năm Đinh Mùi ca trực nhẹ nhàng, giấc ngủ tròn đầy, con cháu sum vầy và nhà cửa luôn rộn tiếng cười.",
-    "Trường yên thì thầy trò mới yên. Xin gửi {x} lời cảm ơn chân thành và lời chúc Tết an lành, hạnh phúc.",
-    "Người LHU nào cũng quen bóng dáng {x} nơi cổng trường. Chúc {x} xuân mới khỏe mạnh, an vui, may mắn cả năm.",
-    "Một năm tận tụy canh giữ từng góc sân trường. Chúc {x} Tết này ấm áp bên gia đình, năm mới thật nhiều niềm vui."
+    "Thầy trò yên tâm dạy và học vì biết đã có {x} giữ bình yên cho mái trường. Chúc {x} cùng gia đình một cái Tết trọn vẹn sum vầy.",
+    "Nụ cười của {x} nơi cổng trường là lời chào đầu tiên của Lạc Hồng mỗi sáng. Chúc {x} năm Đinh Mùi sức khỏe dồi dào, gia đình ấm êm.",
+    "Có {x}, ngôi trường luôn an toàn và trật tự để mọi người yên tâm làm việc. Lạc Hồng trân trọng điều đó và chúc {x} xuân mới an khang.",
+    "Sự cẩn trọng và tinh thần trách nhiệm của {x} là điểm tựa vững chắc của Lạc Hồng. Chúc {x} Tết này vui trọn bên người thân.",
+    "Cảm ơn {x} vì từng lần chỉ đường, dắt xe giúp và những lời nhắc ân cần với sinh viên. Chúc {x} năm mới bình an, vạn sự như ý.",
+    "{X} là gương mặt đầu tiên khách gặp khi đến Lạc Hồng, và luôn để lại ấn tượng đẹp về trường. Chúc {x} đón xuân đủ đầy, thật nhiều sức khỏe.",
+    "Chúc {x} năm Đinh Mùi vững vàng như chính sự bình yên {x} mang lại cho trường: khỏe mạnh, an vui, con cháu sum vầy.",
+    "Trường yên thì thầy trò mới yên. Phần đóng góp ấy của {x} quý giá với cả Lạc Hồng. Chúc {x} một cái Tết an lành, hạnh phúc.",
+    "Người LHU nào cũng quý {x}, người giữ cổng trường bằng cả sự tận tâm. Chúc {x} xuân mới khỏe mạnh, an vui, may mắn cả năm.",
+    "Một năm {x} góp công giữ cho từng góc sân trường an toàn, ngăn nắp. Chúc {x} Tết này ấm áp bên gia đình, năm mới thật nhiều niềm vui."
   ],
   laocong: [
-    "Cảm ơn {x} đã giữ mái trường sạch đẹp suốt một năm. Chúc {x} và gia đình một cái Tết trọn vẹn sum vầy.",
-    "Mỗi sáng đến trường thấy sân sạch, lớp thơm là biết {x} đã đến từ rất sớm. Chúc {x} năm Đinh Mùi sức khỏe dồi dào, gia đình hạnh phúc.",
-    "Lạc Hồng đẹp là nhờ bàn tay chăm chỉ của {x}. Chúc {x} xuân mới an khang, niềm vui đong đầy.",
-    "Những việc thầm lặng của {x} làm nên một ngôi trường đáng yêu. Chúc {x} Tết này được nghỉ ngơi thật trọn bên con cháu.",
-    "Cảm ơn {x} vì từng hành lang sáng bóng, từng lớp học gọn gàng. Chúc {x} năm mới bình an, vạn sự như ý.",
-    "{X} chăm trường như chăm nhà mình. Xin gửi {x} lời biết ơn và lời chúc Tết ấm áp, đủ đầy, sum vầy.",
-    "Chúc {x} năm Đinh Mùi tay chân khỏe mạnh, lòng luôn nhẹ nhàng, nhà cửa rộn ràng tiếng cười.",
-    "Thầy trò Lạc Hồng được học và làm việc trong một không gian sạch đẹp là nhờ có {x}. Chúc {x} xuân mới an vui, hạnh phúc.",
-    "Một năm dậy sớm về muộn vì mái trường chung. Chúc {x} cùng gia đình đón Tết thật ấm, năm mới thật nhiều may mắn.",
-    "Người LHU luôn trân trọng công sức của {x}. Chúc {x} năm mới sức khỏe bền bỉ, gia đình thuận hòa, phúc lộc tràn đầy."
+    "Mái trường sạch đẹp mỗi ngày có dấu tay của {x}. Lạc Hồng trân trọng và tự hào về điều đó. Chúc {x} cùng gia đình một cái Tết trọn vẹn sum vầy.",
+    "Sân trường sạch, lớp học thơm, ai bước vào cũng thấy dễ chịu: đó là món quà {x} tặng cả trường mỗi sáng. Chúc {x} năm Đinh Mùi dồi dào sức khỏe, gia đình hạnh phúc.",
+    "Một ngôi trường đẹp bắt đầu từ đôi tay khéo léo và sự chu đáo của {x}. Chúc {x} xuân mới an khang, niềm vui đong đầy.",
+    "Nhờ {x}, hàng nghìn thầy trò có một nơi sạch đẹp để dạy, để học, để lớn lên. Chúc {x} Tết này vui trọn bên con cháu.",
+    "Khách đến trường khen Lạc Hồng khang trang, và lời khen ấy có phần rất lớn của {x}. Chúc {x} năm mới bình an, vạn sự như ý.",
+    "{X} chăm trường như chăm nhà mình, nên Lạc Hồng lúc nào cũng ấm cúng như một mái nhà. Chúc {x} đón Tết ấm áp, đủ đầy, sum vầy.",
+    "Công việc của {x} giúp mỗi ngày ở Lạc Hồng bắt đầu thật tươm tất. Chúc {x} năm Đinh Mùi khỏe mạnh, thảnh thơi, nhà cửa rộn tiếng cười.",
+    "Lạc Hồng đẹp trong mắt mọi người là nhờ có {x} góp sức mỗi ngày. Cảm ơn {x} thật nhiều. Chúc {x} xuân mới an vui, hạnh phúc.",
+    "Một năm {x} góp công giữ cho ngôi trường chung luôn sáng sủa, gọn gàng. Chúc {x} cùng gia đình đón Tết thật ấm, năm mới thật nhiều may mắn.",
+    "Ở Lạc Hồng, công việc nào cũng góp phần làm nên ngôi trường, và phần của {x} ai cũng thấy mỗi ngày. Chúc {x} năm mới sức khỏe bền bỉ, gia đình thuận hòa."
   ],
   chung: [
     "Cảm ơn {x} đã cùng Lạc Hồng đi qua một năm thật đáng nhớ. Chúc {x} và gia đình một cái Tết trọn vẹn sum vầy.",
@@ -113,7 +113,7 @@ window.WISHES = {
     "Chúc {x} một mùa xuân an lành, một năm mới hanh thông và một mái nhà luôn rộn tiếng cười.",
     "Năm cũ khép lại với bao cố gắng của {x}. Chúc {x} năm mới mở ra thật nhiều điều tốt đẹp.",
     "LHU đưa đón, Tết trọn vẹn sum vầy. Chúc {x} xuân Đinh Mùi an khang thịnh vượng, vạn sự như ý.",
-    "Dù ở vị trí nào, {x} cũng là người Lạc Hồng. Chúc {x} và gia đình năm mới sức khỏe dồi dào, phúc lộc đủ đầy.",
+    "Ở vị trí nào, {x} cũng là một phần không thể thiếu của Lạc Hồng. Chúc {x} và gia đình năm mới sức khỏe dồi dào, phúc lộc đủ đầy.",
     "Chúc {x} Tết này về nhà kịp chuyến, kịp bữa cơm, kịp nói lời yêu thương với những người quan trọng nhất.",
     "Xuân sang, Lạc Hồng gửi {x} một lời cảm ơn và một lời chúc: bình an trong tâm, vững vàng trong việc, ấm áp trong nhà.",
     "Chúc {x} năm Đinh Mùi ngày nào cũng có lý do để mỉm cười, và Tết nào cũng có nhà để trở về.",

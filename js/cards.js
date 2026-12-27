@@ -417,11 +417,14 @@
     const y = cfg.brandY || 95;
     ctx.textAlign = "center";
     if (logo) {
-      const h = 70, w = Math.min(300, (logo.naturalWidth / logo.naturalHeight) * h);
-      ctx.fillStyle = "#FFFDF7"; rr(ctx, 540 - w / 2 - 22, y - 62, w + 44, h + 22, 18); ctx.fill();
-      ctx.drawImage(logo, 540 - w / 2, y - 51, w, h);
+      const ratio = logo.naturalWidth / logo.naturalHeight;
+      let h = 76, w = h * ratio;
+      if (w > 330) { w = 330; h = w / ratio; }
+      const cy = y - 20;
+      ctx.fillStyle = "#FFFFFF"; rr(ctx, 540 - w / 2 - 24, cy - h / 2 - 14, w + 48, h + 28, 18); ctx.fill();
+      ctx.drawImage(logo, 540 - w / 2, cy - h / 2, w, h);
       ctx.fillStyle = p.accent; ctx.font = f.sans(20, 600);
-      spaced(ctx, "CHUYẾN XE VỀ TẾT LHU 2027", 540, y + 64, 4, "center");
+      spaced(ctx, "CHUYẾN XE VỀ TẾT LHU 2027", 540, y + 70, 4, "center");
     } else {
       ctx.fillStyle = p.ink; ctx.font = f.sans(28, 700);
       spaced(ctx, "ĐẠI HỌC LẠC HỒNG", 540, y, 7, "center");
