@@ -258,7 +258,8 @@
   function caption() {
     const name = parseName(el.name.value).name;
     const body = CAPTIONS[(hash(name || "lhu") + state.capPos) % CAPTIONS.length];
-    const link = location.origin + location.pathname;
+    /* link tự lấy theo địa chỉ trang đang mở, đổi tên miền không cần sửa code */
+    const link = location.origin + location.pathname.replace(/index\.html$/i, "");
     return `${body}\n\nNgười LHU vào nhận thiệp của mình tại: ${link}\n\n${TAGS}`;
   }
   $("btnCaption").addEventListener("click", () => { state.capPos++; el.capText.textContent = caption(); });
