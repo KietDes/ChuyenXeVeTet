@@ -31,7 +31,7 @@ Trang chỉ gồm tệp tĩnh, chạy trên GitHub Pages: https://kietdes.github
 | Muốn đổi | Sửa ở |
 |---|---|
 | Logo trường | Thay tệp `assets/logo-lhu.png` (nền trong) |
-| Bài nhạc, thứ tự phát | Mảng `TRACKS` đầu tệp `js/app.js` |
+| Nhạc nền | Đặt tệp `assets/nhac-tet.mp3` (nên dưới 5 MB, là bản nhạc trường có quyền dùng): trang tự phát tệp này, không hiện khung YouTube. Chưa có tệp thì trang dùng danh sách YouTube `TRACKS` trong `js/app.js` |
 | Lời chúc | `js/wishes.js` (`{x}` là cách xưng hô, `{X}` viết hoa đầu câu) |
 | Màu, bố cục thiệp | `PALETTES` và `LAYOUTS` trong `js/cards.js` |
 

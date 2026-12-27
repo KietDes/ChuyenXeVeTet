@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 
@@ -42,7 +42,7 @@
   <svg class="branch branch--tr" aria-hidden="true"><use href="#branch"/></svg>
   <svg class="branch branch--bl" aria-hidden="true"><use href="#branch"/></svg>
   <div class="gate__inner">
-    <img class="logo-chip" src="assets/logo-lhu.png" alt="Đại học Lạc Hồng" width="1200" height="304">
+    <img class="logo-chip" src="assets/logo-lhu.png" alt="Đại học Lạc Hồng" width="720" height="182" decoding="async">
     <p class="eyebrow">Chuyến xe về Tết LHU 2027</p>
     <h1 id="gateTitle">Bạn có một<br>lời chúc Tết</h1>
     <p class="gate__tag">“LHU đưa đón, Tết trọn vẹn sum vầy”</p>
@@ -58,7 +58,7 @@
 <header class="hero">
   <svg class="branch branch--tr" aria-hidden="true"><use href="#branch"/></svg>
   <div class="hero__brand">
-    <img class="logo-chip" src="assets/logo-lhu.png" alt="Đại học Lạc Hồng" width="1200" height="304">
+    <img class="logo-chip" src="assets/logo-lhu.png" alt="Đại học Lạc Hồng" width="720" height="182" decoding="async">
   </div>
   <p class="eyebrow">Chuyến xe về Tết LHU 2027</p>
   <h1>Lời chúc Tết mang tên bạn</h1>
@@ -98,7 +98,7 @@
         <img id="cardImg" alt="Thiệp chúc Tết" width="1080" height="1350">
         <span class="preview__badge" id="sampleBadge">Thiệp mẫu</span>
       </div>
-      <p class="hint">Mở trong Zalo hoặc Facebook mà nút tải không chạy? Nhấn giữ vào ảnh để lưu.</p>
+      <p class="hint">Trên điện thoại: bấm “Tải ảnh về” rồi chọn “Lưu hình ảnh”, hoặc nhấn giữ vào ảnh để lưu.</p>
 
       <div class="actions">
         <button class="btn btn--red" id="btnDownload" type="button">
@@ -110,13 +110,18 @@
         <button class="btn btn--line" id="btnWish" type="button">Đổi lời chúc</button>
       </div>
 
-      <div class="wishbox">
-        <p class="wishbox__text" id="wishText"></p>
-        <div class="wishbox__foot">
-          <span id="counter"></span>
-          <button class="btn btn--ghost" id="btnCopy" type="button">Sao chép lời chúc</button>
+      <div class="capbox">
+        <div class="capbox__head">
+          <h3>Caption để đăng kèm thiệp</h3>
+          <button class="btn btn--ghost" id="btnCaption" type="button">Đổi caption</button>
         </div>
+        <p class="capbox__text" id="capText"></p>
+        <button class="btn btn--red btn--block" id="btnCopy" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Sao chép caption
+        </button>
       </div>
+      <p class="counter" id="counter"></p>
     </div>
   </section>
 
@@ -136,7 +141,7 @@
   <p>Thực hiện: Ngành Truyền thông Đa phương tiện, Trường Đại học Lạc Hồng</p>
 </footer>
 
-<!-- Nhạc xuân: phát bằng trình phát YouTube chính thức -->
+<!-- Nhạc xuân: tệp assets/nhac-tet.mp3; chưa có tệp thì dùng trình phát YouTube -->
 <div class="music" id="music" hidden>
   <div class="music__panel" id="musicPanel">
     <div class="music__video"><div id="ytplayer"></div></div>
@@ -155,14 +160,17 @@
 <div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
   <p id="viewerTitle">Nhấn giữ vào ảnh rồi chọn “Lưu ảnh”</p>
   <img id="viewerImg" alt="Thiệp chúc Tết của bạn">
-  <button class="btn btn--gold" id="viewerClose" type="button">Đóng</button>
+  <div class="viewer__actions">
+    <button class="btn btn--gold" id="viewerSave" type="button" hidden>Lưu vào thư viện ảnh</button>
+    <button class="btn btn--line" id="viewerClose" type="button">Đóng</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <canvas id="canvas" hidden></canvas>
 
-<script src="js/wishes.js"></script>
-<script src="js/cards.js"></script>
-<script src="js/app.js"></script>
+<script defer src="js/wishes.js?v=4"></script>
+<script defer src="js/cards.js?v=4"></script>
+<script defer src="js/app.js?v=4"></script>
 </body>
 </html>

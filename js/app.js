@@ -12,16 +12,29 @@
     { id: "dAdf1yofqmg", title: "Ngày Tết Quê Em · V.Music, Ái Phương, Bảo Anh" }
   ];
 
+  /* Caption để người nhận đăng kèm thiệp trên trang cá nhân (viết ở ngôi của người đăng) */
+  const TAGS = "#ChuyenXeVeTetLHU2027 #TetTronVenSumVay #DaiHocLacHong #LHU #XuanDinhMui2027";
+  const CAPTIONS = [
+    "Tết này mình nhận được một lời chúc mang tên mình từ Lạc Hồng 🌼\nNhỏ thôi mà ấm lòng ghê. Cảm ơn LHU, chúc cả nhà mình một cái Tết trọn vẹn sum vầy!",
+    "Một tấm thiệp, một lời chúc, có tên mình trên đó 🌼\nCảm ơn Lạc Hồng vì đã nhớ đến từng người. Chúc mọi người năm Đinh Mùi thật nhiều sức khỏe và niềm vui!",
+    "LHU đưa đón, Tết trọn vẹn sum vầy 🌼\nMình vừa nhận thiệp chúc Tết từ trường, gửi lại lời chúc này đến tất cả mọi người: năm mới bình an, nhà nhà đủ đầy!",
+    "Năm nay Lạc Hồng chúc Tết mình bằng một tấm thiệp riêng 🌼\nĐọc xong thấy vui cả ngày. Chúc đại gia đình LHU xuân Đinh Mùi an khang, vạn sự như ý!",
+    "Thêm một mùa xuân là người Lạc Hồng 🌼\nCảm ơn trường vì lời chúc thật ấm. Mình cũng chúc thầy cô, anh chị và các bạn một cái Tết sum vầy bên gia đình!",
+    "Quà Tết sớm từ Lạc Hồng: một lời chúc mang tên mình 🌼\nXin nhận hết phần may mắn này và chia lại cho mọi người. Chúc mừng năm mới!",
+    "Tết chưa tới mà lòng đã thấy xuân 🌼\nCảm ơn Lạc Hồng về tấm thiệp dễ thương. Chúc cả nhà mình năm mới khỏe mạnh, bình an và luôn có nhau!",
+    "Chuyến xe về Tết LHU 2027 đã ghé qua mình rồi 🌼\nNhận thiệp, nhận lời chúc, nhận luôn không khí Tết. Chúc mọi người về nhà trọn vẹn, đón xuân thật vui!"
+  ];
+
   const XH = ["Thầy", "Cô", "Anh", "Chị", "Bạn", "Em", "Chú", "Bác"];
   const XH_DETECT = ["thầy", "cô", "anh", "chị", "bạn", "em", "chú", "bác", "dì", "ông", "bà", "cậu", "mợ", "sếp"];
   const SAMPLE = { xh: "bạn", name: "Tên của bạn", role: "", cat: "chung" };
 
-  const state = { xh: "bạn", xhManual: false, roleKey: null, layout: 1, palette: 0, wishPos: 0, created: false };
+  const state = { xh: "bạn", xhManual: false, roleKey: null, layout: 1, palette: 0, wishPos: 0, capPos: 0, created: false };
   const el = {
     form: $("form"), name: $("name"), role: $("role"), nameError: $("nameError"),
     xhChips: $("xhChips"), roleChips: $("roleChips"),
     img: $("cardImg"), canvas: $("canvas"), badge: $("sampleBadge"),
-    wishText: $("wishText"), counter: $("counter"), toast: $("toast"),
+    capText: $("capText"), counter: $("counter"), toast: $("toast"),
     layouts: $("layouts"), palettes: $("palettes"), result: $("result")
   };
   let logo = null, dataUrl = "", seq = 0, dirty = true, pending = Promise.resolve();
@@ -98,7 +111,7 @@
     const token = ++seq, d = current();
     clearTimeout(drawTimer); dirty = true;
     el.badge.hidden = !d.sample;
-    el.wishText.textContent = d.sample ? d.wish : `Gửi ${d.xh} ${d.name}. ${d.wish}`;
+    el.capText.textContent = caption();
     el.counter.textContent = `Mẫu thiệp ${state.layout * 10 + state.palette + 1}/100 · Lời chúc ${d.no}/100`;
     el.img.alt = `Thiệp chúc Tết gửi ${d.xh} ${d.name}`;
     markPickers();
@@ -134,6 +147,9 @@
 
   let thumbTimer;
   function drawThumbs(d) {
+    const key = state.palette + "|" + d.xh + "|" + d.name + "|" + d.role + "|" + d.wish + "|" + !!logo;
+    if (key === drawThumbs.key) return;
+    drawThumbs.key = key;
     clearTimeout(thumbTimer);
     thumbTimer = setTimeout(() => {
       const scale = 0.16 * Math.min(2, window.devicePixelRatio || 1);
@@ -240,45 +256,64 @@
     return `thiep-tet-lhu-2027-${slug}.png`;
   }
   function caption() {
-    const d = current();
-    return `Gửi ${d.xh} ${d.name},\n${d.wish}\n\nLHU đưa đón, Tết trọn vẹn sum vầy.\n#ChuyenXeVeTetLHU2027`;
+    const name = parseName(el.name.value).name;
+    const body = CAPTIONS[(hash(name || "lhu") + state.capPos) % CAPTIONS.length];
+    const link = location.origin + location.pathname;
+    return `${body}\n\nNgười LHU vào nhận thiệp của mình tại: ${link}\n\n${TAGS}`;
   }
+  $("btnCaption").addEventListener("click", () => { state.capPos++; el.capText.textContent = caption(); });
+  let canShareFiles = false;
+  try {
+    const probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
+    canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [probe] }));
+  } catch (e) { /* trình duyệt không hỗ trợ chia sẻ tệp */ }
+  const MOBILE = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
+
   function showViewer(url) {
     $("viewerImg").src = url; viewer.hidden = false;
+    $("viewerSave").hidden = !canShareFiles;
     $("viewerClose").focus();
   }
   $("viewerClose").addEventListener("click", () => { viewer.hidden = true; });
   viewer.addEventListener("click", (e) => { if (e.target === viewer) viewer.hidden = true; });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") viewer.hidden = true; });
 
+  /* Mở bảng chia sẻ của máy; trên iPhone chọn "Lưu hình ảnh" là ảnh vào thư viện. Trả về false nếu không mở được. */
+  async function shareImage(url, withText) {
+    if (!canShareFiles) return false;
+    const data = { files: [new File([toBlob(url)], fileName(), { type: "image/png" })] };
+    if (withText) data.text = caption();
+    try { await navigator.share(data); return true; }
+    catch (e) { return !!(e && e.name === "AbortError"); }
+  }
+  function downloadFile(url) {
+    const href = URL.createObjectURL(toBlob(url));
+    const a = document.createElement("a");
+    a.href = href; a.download = fileName(); a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(href), 10000);
+  }
+
   $("btnDownload").addEventListener("click", async () => {
     if (!validate()) return;
     const url = await freshImage();
     if (!url) { toast("Chưa tạo được ảnh, bạn thử lại nhé"); return; }
-    if (IN_APP) { showViewer(url); return; }
-    try {
-      const href = URL.createObjectURL(toBlob(url));
-      const a = document.createElement("a");
-      a.href = href; a.download = fileName(); a.rel = "noopener";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(href), 10000);
-      toast("Đã tải thiệp về máy");
-    } catch (e) { showViewer(url); }
+    if (MOBILE || IN_APP) {
+      if (await shareImage(url, false)) return;
+      showViewer(url); return;
+    }
+    try { downloadFile(url); toast("Đã tải thiệp về máy"); }
+    catch (e) { showViewer(url); }
+  });
+  $("viewerSave").addEventListener("click", async () => {
+    if (!(await shareImage(dataUrl, false))) toast("Máy không mở được bảng lưu, bạn nhấn giữ vào ảnh nhé");
   });
   const btnShare = $("btnShare");
-  try {
-    const probe = new File([new Blob(["x"], { type: "image/png" })], "x.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [probe] })) btnShare.hidden = false;
-  } catch (e) { /* trình duyệt không hỗ trợ chia sẻ tệp */ }
+  if (canShareFiles) { btnShare.hidden = false; btnShare.parentElement.classList.add("has-share"); }
   btnShare.addEventListener("click", async () => {
     if (!validate()) return;
     const url = await freshImage();
-    if (!url) return;
-    try {
-      await navigator.share({ files: [new File([toBlob(url)], fileName(), { type: "image/png" })], text: caption() });
-    } catch (e) {
-      if (e && e.name !== "AbortError") showViewer(url);
-    }
+    if (url && !(await shareImage(url, true))) showViewer(url);
   });
   $("btnCopy").addEventListener("click", async () => {
     const text = caption();
@@ -290,7 +325,7 @@
       try { document.execCommand("copy"); } catch (err) { /* bỏ qua */ }
       t.remove();
     }
-    toast("Đã sao chép lời chúc");
+    toast("Đã sao chép caption, dán vào bài đăng là xong");
   });
 
   /* ---------- logo (tùy chọn): đặt tệp assets/logo-lhu.png là tự hiện ---------- */
@@ -305,7 +340,8 @@
   (function () {
     const box = $("petals");
     const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const n = calm ? 8 : window.innerWidth < 600 ? 18 : 32;
+    const weak = (navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 2;
+    const n = calm ? 8 : window.innerWidth < 600 ? (weak ? 12 : 16) : 30;
     const kinds = ["flower flower--mai", "petal", "flower flower--dao", "petal petal--dao", "petal petal--soft", "flower flower--mai", "petal"];
     for (let i = 0; i < n; i++) {
       const s = document.createElement("span"), f = document.createElement("i");
@@ -324,29 +360,51 @@
     }
   })();
 
-  /* ---------- nhạc xuân (YouTube IFrame API) ---------- */
-  const music = { box: $("music"), player: null, ready: false, want: true, cur: 0, errors: 0, started: false };
+  /* ---------- nhạc xuân ----------
+     Ưu tiên tệp nhạc nằm ngay trong web: assets/nhac-tet.mp3 (phát bằng thẻ audio, không hiện khung video).
+     Chưa có tệp đó thì mới dùng trình phát YouTube với danh sách TRACKS. */
+  const LOCAL_SRC = "assets/nhac-tet.mp3";
+  const music = { box: $("music"), mode: null, player: null, ready: false, want: true, cur: 0, errors: 0, started: false };
+  const audio = new Audio();
+  audio.loop = true; audio.preload = "metadata"; audio.volume = 0.6; audio.src = LOCAL_SRC;
+  audio.addEventListener("playing", () => { if (music.mode !== "yt") { music.started = true; musicUI(true); } });
+  audio.addEventListener("pause", () => { if (music.mode !== "yt") musicUI(false); });
+
   function musicUI(playing) {
     music.box.classList.toggle("is-playing", playing);
     $("musicToggle").setAttribute("aria-pressed", playing ? "true" : "false");
-    $("musicTitle").textContent = TRACKS[music.cur].title;
+    if (music.mode === "yt") $("musicTitle").textContent = TRACKS[music.cur].title;
   }
   function openPanel(open) {
     music.box.classList.toggle("is-open", open);
     $("musicMore").setAttribute("aria-expanded", open ? "true" : "false");
   }
+  function isPlaying() {
+    if (music.mode === "yt") {
+      if (!music.ready) return false;
+      const st = music.player.getPlayerState(); return st === 1 || st === 3;
+    }
+    return !audio.paused;
+  }
   /* auto = lần thử tự phát lúc vừa mở trang (trình duyệt có thể chặn, khi đó chờ lần chạm đầu tiên) */
   function playMusic(auto) {
     music.want = true;
+    if (music.mode !== "yt") {
+      /* gọi ngay trong lần chạm để iPhone cho phép phát */
+      const p = audio.play(); if (p && p.catch) p.catch(() => {});
+      return;
+    }
     if (!music.ready) return;
     try { music.player.setVolume(60); music.player.playVideo(); } catch (e) { return; }
     if (auto) return;
-    /* Một số điện thoại vẫn chặn sau khi chạm: mở khung video để người dùng bấm phát */
     clearTimeout(music.check);
     music.check = setTimeout(() => {
-      let st = -1; try { st = music.player.getPlayerState(); } catch (e) { /* bỏ qua */ }
-      if (music.want && st !== 1 && st !== 3) { openPanel(true); $("musicHint").hidden = false; }
+      if (music.want && !isPlaying()) { openPanel(true); $("musicHint").hidden = false; }
     }, 3000);
+  }
+  function pauseMusic() {
+    music.want = false;
+    if (music.mode === "yt") { if (music.ready) music.player.pauseVideo(); } else audio.pause();
   }
   /* Lần chạm, bấm phím đầu tiên ở bất kỳ đâu trên trang sẽ bật nhạc nếu tự phát bị chặn */
   function kick(e) {
@@ -354,38 +412,48 @@
     if (music.want && !music.started) playMusic();
   }
   ["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, kick, { passive: true }));
+
   function nextTrack() {
     music.cur = (music.cur + 1) % TRACKS.length;
     musicUI(false);
     if (music.ready) music.player.loadVideoById(TRACKS[music.cur].id);
   }
-  window.onYouTubeIframeAPIReady = function () {
-    music.player = new YT.Player("ytplayer", {
-      width: 240, height: 135, videoId: TRACKS[0].id,
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1 },
-      events: {
-        onReady() { music.ready = true; music.box.hidden = false; musicUI(false); playMusic(true); },
-        onStateChange(e) {
-          if (e.data === 1) { music.errors = 0; music.started = true; $("musicHint").hidden = true; musicUI(true); }
-          else if (e.data === 2) musicUI(false);
-          else if (e.data === 0) nextTrack();
-        },
-        onError() { if (++music.errors < TRACKS.length) nextTrack(); else musicUI(false); }
-      }
-    });
-  };
-  (function () {
+  function useYouTube() {
+    music.mode = "yt"; audio.pause(); audio.removeAttribute("src");
+    window.onYouTubeIframeAPIReady = function () {
+      music.player = new YT.Player("ytplayer", {
+        width: 240, height: 135, videoId: TRACKS[0].id,
+        playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1 },
+        events: {
+          onReady() { music.ready = true; music.box.hidden = false; musicUI(false); if (music.want) playMusic(true); },
+          onStateChange(e) {
+            if (e.data === 1) { music.errors = 0; music.started = true; $("musicHint").hidden = true; musicUI(true); }
+            else if (e.data === 2) musicUI(false);
+            else if (e.data === 0) nextTrack();
+          },
+          onError() { if (++music.errors < TRACKS.length) nextTrack(); else musicUI(false); }
+        }
+      });
+    };
     const s = document.createElement("script");
     s.src = "https://www.youtube.com/iframe_api"; s.async = true;
     document.head.appendChild(s);
-  })();
-  $("musicToggle").addEventListener("click", () => {
-    if (!music.ready) return;
-    const st = music.player.getPlayerState();
-    if (st === 1 || st === 3) { music.want = false; music.player.pauseVideo(); }
-    else playMusic();
+  }
+  function useLocal() {
+    music.mode = "local";
+    music.box.classList.add("is-local"); music.box.hidden = false;
+    musicUI(!audio.paused);
+    if (music.want && audio.paused) playMusic(true);
+  }
+  fetch(LOCAL_SRC, { method: "HEAD" })
+    .then((r) => (r.ok && /audio|octet-stream/i.test(r.headers.get("content-type") || "") ? useLocal() : useYouTube()))
+    .catch(useYouTube);
+
+  $("musicToggle").addEventListener("click", () => { if (isPlaying()) pauseMusic(); else playMusic(); });
+  $("musicMore").addEventListener("click", () => {
+    if (music.mode === "local") { if (isPlaying()) pauseMusic(); else playMusic(); }
+    else openPanel(!music.box.classList.contains("is-open"));
   });
-  $("musicMore").addEventListener("click", () => openPanel(!music.box.classList.contains("is-open")));
   $("musicNext").addEventListener("click", () => { music.want = true; nextTrack(); });
 
   /* ---------- màn chào ---------- */

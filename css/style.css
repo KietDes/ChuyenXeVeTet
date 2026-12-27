@@ -287,16 +287,6 @@ input.is-invalid { border-color: #B42318; }
 .actions .btn--red { grid-column: 1 / -1; }
 .actions .btn { padding-inline: 10px; }
 
-.wishbox {
-  width: min(100%, 460px); margin: 16px auto 0;
-  padding: 16px 18px 10px;
-  border-radius: 16px;
-  background: #FFF3D9;
-  border: 1.5px dashed #E2C27A;
-}
-.wishbox__text { font-size: 0.98rem; overflow-wrap: anywhere; }
-.wishbox__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
-
 /* ---------- Chọn mẫu ---------- */
 .picker__lead { margin: -8px 0 14px; color: var(--muted); font-size: 0.93rem; }
 .picker h3 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-deep); margin: 16px 0 10px; }
@@ -406,3 +396,29 @@ input.is-invalid { border-color: #B42318; }
   .hero > *, .wrap > *, .maker > *, .gate__inner > * { animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Bổ sung ---------- */
+.actions.has-share #btnWish { grid-column: 1 / -1; }
+.viewer__actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.music.is-local .music__panel { display: none; }
+
+.capbox {
+  width: min(100%, 460px); margin: 18px auto 0;
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  display: grid; gap: 10px;
+}
+.capbox__head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.capbox__head h3 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-deep); }
+.capbox__text {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #FFF3D9;
+  font-size: 0.96rem; line-height: 1.6;
+  white-space: pre-line; overflow-wrap: anywhere;
+  user-select: all; -webkit-user-select: all;
+}
+.counter { width: min(100%, 460px); margin: 10px auto 0; font-size: 0.8rem; color: var(--muted); text-align: center; }
+.capbox__head .btn { flex: none; white-space: nowrap; }
