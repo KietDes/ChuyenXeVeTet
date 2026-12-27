@@ -184,7 +184,7 @@
     ctx.fillStyle = win;
     for (let i = 0; i < 4; i++) { rr(ctx, 22 + i * 58, 18, 46, 40, 8); ctx.fill(); }
     rr(ctx, 258, 18, 44, 40, 10); ctx.fill();
-    ctx.fillStyle = p.panelInk; ctx.font = f.sans(20, 700); ctx.textAlign = "left"; ctx.fillText("LHU", 24, 104);
+    ctx.fillStyle = p.panelInk; ctx.font = f.sans(20, 700); ctx.textAlign = "center"; ctx.fillText("LHU", 161, 105);
     ctx.fillStyle = p.accent; rr(ctx, 306, 84, 14, 12, 4); ctx.fill();
     for (const wx of [72, 250]) {
       ctx.fillStyle = "#2B1B17"; ctx.beginPath(); ctx.arc(wx, 114, 24, 0, Math.PI * 2); ctx.fill();

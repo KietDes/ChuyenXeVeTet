@@ -367,7 +367,17 @@
   const LOCAL_SRC = "assets/nhac-tet.mp3";
   const music = { box: $("music"), mode: null, player: null, ready: false, want: true, cur: 0, errors: 0, started: false };
   const audio = new Audio();
-  audio.loop = true; audio.preload = "metadata"; audio.volume = 0.6; audio.src = LOCAL_SRC;
+  audio.loop = true; audio.preload = "auto"; audio.volume = 0.7; audio.src = LOCAL_SRC;
+  try { audio.load(); } catch (e) { /* bỏ qua */ }
+  /* iPhone không tải trước thẻ audio, nên tải sẵn cả tệp vào bộ nhớ: bấm một cái là có tiếng ngay */
+  function preloadAudio() {
+    fetch(LOCAL_SRC).then((r) => (r.ok ? r.blob() : null)).then((b) => {
+      if (!b || b.size < 10000 || music.mode === "yt" || music.started || !audio.paused) return;
+      audio.src = URL.createObjectURL(new Blob([b], { type: "audio/mpeg" }));
+      audio.load();
+      if (music.want && music.tapped) playMusic(true);
+    }).catch(() => {});
+  }
   audio.addEventListener("playing", () => { if (music.mode !== "yt") { music.started = true; musicUI(true); } });
   audio.addEventListener("pause", () => { if (music.mode !== "yt") musicUI(false); });
 
@@ -445,6 +455,7 @@
     music.box.classList.add("is-local"); music.box.hidden = false;
     musicUI(!audio.paused);
     if (music.want && audio.paused) playMusic(true);
+    preloadAudio();
   }
   fetch(LOCAL_SRC, { method: "HEAD" })
     .then((r) => (r.ok && /audio|octet-stream/i.test(r.headers.get("content-type") || "") ? useLocal() : useYouTube()))
@@ -463,6 +474,7 @@
   function closeGate() {
     gate.classList.add("is-closed");
     document.body.style.overflow = "";
+    music.tapped = true;
     if (!music.started) playMusic();
   }
   $("gateOpen").addEventListener("click", closeGate);

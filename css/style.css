@@ -45,27 +45,43 @@ button { cursor: pointer; }
 /* ---------- Màn chào ---------- */
 .gate {
   position: fixed; inset: 0; z-index: 50;
-  display: grid; place-items: center;
-  padding: 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(84px, 16vh, 150px) 28px clamp(130px, 25vh, 230px);
   color: var(--cream);
   text-align: center;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 12% 14%, rgba(247, 201, 107, 0.22) 0 90px, transparent 91px),
-    radial-gradient(circle at 88% 84%, rgba(247, 201, 107, 0.18) 0 130px, transparent 131px),
-    radial-gradient(circle at 84% 12%, rgba(255, 255, 255, 0.07) 0 70px, transparent 71px),
-    linear-gradient(160deg, var(--red) 0%, var(--red-deep) 100%);
+    radial-gradient(ellipse 80% 55% at 50% 42%, rgba(255, 214, 140, 0.16), transparent 70%),
+    linear-gradient(180deg, #A82020 0%, var(--red-deep) 100%);
   transition: opacity 0.5s ease, visibility 0.5s;
 }
+/* khung viền vàng đôi */
+.gate::before, .gate::after { content: ""; position: absolute; pointer-events: none; z-index: 2; }
+.gate::before { inset: 10px; border: 1.5px solid rgba(247, 201, 107, 0.65); border-radius: 22px; }
+.gate::after { inset: 16px; border: 1px solid rgba(247, 201, 107, 0.3); border-radius: 17px; }
 .gate.is-closed { opacity: 0; visibility: hidden; pointer-events: none; }
-.gate { overflow: hidden; }
-.gate__inner { position: relative; max-width: 560px; display: grid; gap: 18px; justify-items: center; }
+.gate .branch { width: clamp(150px, 42vw, 300px); z-index: 1; }
+.gate__inner { position: relative; z-index: 3; width: 100%; max-width: 520px; display: grid; gap: clamp(10px, 2.2vh, 18px); justify-items: center; }
+.gate .logo-chip { height: clamp(48px, 13vw, 66px); margin-bottom: 4px; }
 .gate h1 {
   font-family: var(--serif);
   font-weight: 800;
-  font-size: clamp(2.4rem, 11vw, 4.4rem);
+  font-size: clamp(2.5rem, 12.5vw, 4.6rem);
   line-height: 1.08;
+  text-shadow: 0 3px 18px rgba(60, 8, 8, 0.35);
 }
-.gate__tag { font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 4vw, 1.3rem); color: var(--gold); }
+.gate__tag { font-family: var(--serif); font-style: italic; font-size: clamp(1rem, 4.4vw, 1.3rem); color: var(--gold); }
+.gate .btn--lg { width: min(100%, 360px); margin-top: clamp(4px, 1.4vh, 12px); min-height: 60px; border-radius: 999px; }
+.orn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
+.orn i { height: 1.5px; width: min(22%, 90px); background: linear-gradient(90deg, transparent, var(--gold)); }
+.orn i:last-child { transform: scaleX(-1); }
+.orn svg { width: 22px; height: 22px; }
+/* cảnh chuyến xe ở chân màn chào */
+.gate__scene { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; overflow: visible; height: clamp(120px, 24vh, 220px); z-index: 1; }
+.gate__dash { animation: road 0.9s linear infinite; }
+.gate__bus { animation: bob 0.7s ease-in-out infinite alternate; }
+@keyframes road { to { stroke-dashoffset: 32; } }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-1.4px); } }
 
 /* ---------- Hoa mai, hoa đào rơi ---------- */
 .petals { position: fixed; inset: 0; pointer-events: none; z-index: 55; overflow: hidden; }
@@ -98,9 +114,9 @@ button { cursor: pointer; }
 /* Cành mai trang trí, đung đưa nhẹ */
 .branch { position: absolute; pointer-events: none; width: clamp(150px, 30vw, 320px); aspect-ratio: 320 / 230; height: auto; }
 .branch--tr { top: 0; right: 0; transform-origin: 100% 0; animation: breeze 5.5s ease-in-out infinite alternate; }
-.branch--bl { bottom: 0; left: 0; transform-origin: 50% 50%; animation: breeze-flip 6.5s ease-in-out infinite alternate; }
+.branch--tl { top: 0; left: 0; transform-origin: 0 0; animation: breeze-mirror 6.5s ease-in-out infinite alternate; }
 @keyframes breeze { from { transform: rotate(-2.2deg); } to { transform: rotate(2.6deg); } }
-@keyframes breeze-flip { from { transform: rotate(182.4deg); } to { transform: rotate(177.6deg); } }
+@keyframes breeze-mirror { from { transform: translateX(100%) scaleX(-1) rotate(-2.4deg); } to { transform: translateX(100%) scaleX(-1) rotate(2.2deg); } }
 
 .logo-chip {
   width: auto; height: clamp(46px, 11vw, 64px);
@@ -392,7 +408,7 @@ input.is-invalid { border-color: #B42318; }
   .thumb, .swatch { font-size: 0.66rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .branch, .music.is-playing .music__toggle, .btn--gold::after, .petals i { animation: none; }
+  .music.is-playing .music__toggle, .btn--gold::after, .petals i, .gate__dash, .gate__bus { animation: none; }
   .hero > *, .wrap > *, .maker > *, .gate__inner > * { animation: none !important; }
   html { scroll-behavior: auto; }
 }
