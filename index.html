@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lời chúc Tết mang tên bạn · Chuyến xe về Tết LHU 2027</title>
+<meta name="description" content="Nhập tên và vị trí của bạn để nhận tấm thiệp chúc Tết riêng từ Đại học Lạc Hồng. LHU đưa đón, Tết trọn vẹn sum vầy.">
+<meta name="theme-color" content="#A01D1D">
+<meta property="og:title" content="Lời chúc Tết mang tên bạn · Chuyến xe về Tết LHU 2027">
+<meta property="og:description" content="Mỗi người ở LHU một lời chúc Tết riêng. Nhập tên, nhận thiệp, tải về.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A01D1D'/%3E%3Cg fill='%23F7C96B'%3E%3Ccircle cx='32' cy='18' r='9'/%3E%3Ccircle cx='45' cy='28' r='9'/%3E%3Ccircle cx='40' cy='43' r='9'/%3E%3Ccircle cx='24' cy='43' r='9'/%3E%3Ccircle cx='19' cy='28' r='9'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='6' fill='%23C0392B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lexend:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Màn chào: một lần bấm để mở thiệp và bật nhạc xuân -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate__inner">
+    <p class="eyebrow">Truyền thông nội bộ · Chuyến xe về Tết LHU 2027</p>
+    <h1 id="gateTitle">Bạn có một<br>lời chúc Tết</h1>
+    <p class="gate__tag">“LHU đưa đón, Tết trọn vẹn sum vầy”</p>
+    <button class="btn btn--gold btn--lg" id="gateOpen" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+      Mở thiệp và nghe nhạc xuân
+    </button>
+    <button class="gate__skip" id="gateSkip" type="button">Mở thiệp, không bật nhạc</button>
+  </div>
+</div>
+
+<div class="petals" id="petals" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="hero__brand">
+    <img class="hero__logo" id="logoImg" alt="Đại học Lạc Hồng" hidden>
+    <span class="hero__wordmark" id="wordmark">ĐẠI HỌC LẠC HỒNG</span>
+    <span class="hero__unit">Ngành Truyền thông Đa phương tiện</span>
+  </div>
+  <p class="eyebrow">Truyền thông nội bộ · Chuyến xe về Tết LHU 2027</p>
+  <h1>Lời chúc Tết mang tên bạn</h1>
+  <p class="hero__tag">“LHU đưa đón, Tết trọn vẹn sum vầy”</p>
+  <p class="hero__lead">Mỗi người ở LHU một lời chúc Tết riêng. Nhập tên, nhận thiệp, tải về để đăng hoặc gửi người thân.</p>
+</header>
+
+<main class="wrap">
+  <section class="maker" aria-label="Tạo thiệp chúc Tết">
+    <form class="card form" id="form" novalidate>
+      <h2><span class="num">1</span>Nhập tên và vị trí</h2>
+
+      <label class="field" for="name">
+        <span class="field__label">Tên của bạn</span>
+        <input id="name" name="name" type="text" maxlength="36" autocomplete="off" placeholder="Ví dụ: Lan" enterkeyhint="done">
+        <span class="field__error" id="nameError" hidden>Bạn nhập tên để nhận thiệp nhé.</span>
+      </label>
+
+      <div class="field">
+        <span class="field__label" id="xhLabel">Cách xưng hô</span>
+        <div class="chips" id="xhChips" role="group" aria-labelledby="xhLabel"></div>
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="roleLabel">Vị trí ở LHU <em>(nếu muốn)</em></span>
+        <div class="chips" id="roleChips" role="group" aria-labelledby="roleLabel"></div>
+        <input id="role" name="role" type="text" maxlength="40" autocomplete="off" placeholder="Hoặc tự nhập: Trưởng khoa, Thủ thư…" aria-labelledby="roleLabel">
+      </div>
+
+      <button class="btn btn--red btn--lg btn--block" type="submit">Nhận thiệp chúc Tết</button>
+      <p class="note">Trang không lưu tên và vị trí bạn nhập. Thiệp được tạo ngay trên máy của bạn.</p>
+    </form>
+
+    <div class="card result" id="result">
+      <h2><span class="num">2</span>Thiệp chúc Tết của bạn</h2>
+      <div class="preview">
+        <img id="cardImg" alt="Thiệp chúc Tết" width="1080" height="1350">
+        <span class="preview__badge" id="sampleBadge">Thiệp mẫu</span>
+      </div>
+      <p class="hint">Nếu nút tải không chạy trong Zalo hoặc Facebook, hãy nhấn giữ vào ảnh để lưu.</p>
+
+      <div class="actions">
+        <button class="btn btn--red" id="btnDownload" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tải ảnh về
+        </button>
+        <button class="btn btn--line" id="btnShare" type="button" hidden>Chia sẻ</button>
+        <button class="btn btn--line" id="btnDesign" type="button">Đổi mẫu thiệp</button>
+        <button class="btn btn--line" id="btnWish" type="button">Đổi lời chúc</button>
+      </div>
+
+      <div class="wishbox">
+        <p class="wishbox__text" id="wishText"></p>
+        <div class="wishbox__foot">
+          <span id="counter"></span>
+          <button class="btn btn--ghost" id="btnCopy" type="button">Sao chép lời chúc</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card picker" aria-label="Chọn mẫu thiệp">
+    <h2><span class="num">3</span>Chọn trong 100 mẫu thiệp</h2>
+    <p class="picker__lead">10 kiểu thiệp × 10 tông màu. Chạm để đổi, thiệp cập nhật ngay.</p>
+    <h3>Kiểu thiệp</h3>
+    <div class="thumbs" id="layouts"></div>
+    <h3>Tông màu</h3>
+    <div class="swatches" id="palettes"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__tag">LHU đưa đón, Tết trọn vẹn sum vầy</p>
+  <p>Chuyến xe về Tết LHU 2027 · <a href="https://xevetet.lhu.edu.vn/" target="_blank" rel="noopener">xevetet.lhu.edu.vn</a> · #ChuyenXeVeTetLHU2027</p>
+  <p>Thực hiện: Ngành Truyền thông Đa phương tiện, Trường Đại học Lạc Hồng</p>
+</footer>
+
+<!-- Nhạc xuân: phát bằng trình phát YouTube chính thức -->
+<div class="music" id="music" hidden>
+  <div class="music__panel" id="musicPanel">
+    <div class="music__video"><div id="ytplayer"></div></div>
+    <p class="music__title" id="musicTitle"></p>
+    <p class="music__hint" id="musicHint" hidden>Chạm nút phát trên video để bật nhạc.</p>
+    <button class="btn btn--ghost" id="musicNext" type="button">Bài tiếp theo</button>
+  </div>
+  <div class="music__bar">
+    <button class="music__toggle" id="musicToggle" type="button" aria-label="Bật hoặc tắt nhạc xuân" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>
+    </button>
+    <button class="music__more" id="musicMore" type="button" aria-expanded="false" aria-controls="musicPanel">Nhạc xuân</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="canvas" hidden></canvas>
+
+<script src="js/wishes.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
