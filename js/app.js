@@ -6,6 +6,7 @@
   /* Nhạc xuân: chọn các bài không gắn nhãn hàng, xếp theo lượt xem YouTube (tra ngày 27/12/2026).
      Đổi thứ tự ở đây nếu muốn bài khác phát trước. */
   const TRACKS = [
+    { id: "pLLv5sylFCw", title: "Nhạc Tết Chill 2027 · Tết Ơi Tết À · CaoTri" },
     { id: "gOtfJ151ue4", title: "Tết Đong Đầy · KHOA x Kay Trần x Duck V" },
     { id: "YGhE2HZ8g8M", title: "Tết Này Con Sẽ Về · Bùi Công Nam" },
     { id: "dAdf1yofqmg", title: "Ngày Tết Quê Em · V.Music, Ái Phương, Bảo Anh" }
@@ -13,7 +14,7 @@
 
   const XH = ["Thầy", "Cô", "Anh", "Chị", "Bạn", "Em", "Chú", "Bác"];
   const XH_DETECT = ["thầy", "cô", "anh", "chị", "bạn", "em", "chú", "bác", "dì", "ông", "bà", "cậu", "mợ", "sếp"];
-  const SAMPLE = { xh: "cô", name: "Lan", role: "Lao công", cat: "laocong" };
+  const SAMPLE = { xh: "bạn", name: "Tên của bạn", role: "", cat: "chung" };
 
   const state = { xh: "bạn", xhManual: false, roleKey: null, layout: 1, palette: 0, wishPos: 0, created: false };
   const el = {
@@ -97,7 +98,7 @@
     const token = ++seq, d = current();
     clearTimeout(drawTimer); dirty = true;
     el.badge.hidden = !d.sample;
-    el.wishText.textContent = `Gửi ${d.xh} ${d.name}. ${d.wish}`;
+    el.wishText.textContent = d.sample ? d.wish : `Gửi ${d.xh} ${d.name}. ${d.wish}`;
     el.counter.textContent = `Mẫu thiệp ${state.layout * 10 + state.palette + 1}/100 · Lời chúc ${d.no}/100`;
     el.img.alt = `Thiệp chúc Tết gửi ${d.xh} ${d.name}`;
     markPickers();
@@ -324,7 +325,7 @@
   })();
 
   /* ---------- nhạc xuân (YouTube IFrame API) ---------- */
-  const music = { box: $("music"), player: null, ready: false, want: false, cur: 0, errors: 0 };
+  const music = { box: $("music"), player: null, ready: false, want: true, cur: 0, errors: 0, started: false };
   function musicUI(playing) {
     music.box.classList.toggle("is-playing", playing);
     $("musicToggle").setAttribute("aria-pressed", playing ? "true" : "false");
@@ -334,16 +335,25 @@
     music.box.classList.toggle("is-open", open);
     $("musicMore").setAttribute("aria-expanded", open ? "true" : "false");
   }
-  function playMusic() {
+  /* auto = lần thử tự phát lúc vừa mở trang (trình duyệt có thể chặn, khi đó chờ lần chạm đầu tiên) */
+  function playMusic(auto) {
     music.want = true;
     if (!music.ready) return;
     try { music.player.setVolume(60); music.player.playVideo(); } catch (e) { return; }
-    /* Một số điện thoại chặn phát tự động: mở khung video để người dùng chạm phát */
-    setTimeout(() => {
+    if (auto) return;
+    /* Một số điện thoại vẫn chặn sau khi chạm: mở khung video để người dùng bấm phát */
+    clearTimeout(music.check);
+    music.check = setTimeout(() => {
       let st = -1; try { st = music.player.getPlayerState(); } catch (e) { /* bỏ qua */ }
       if (music.want && st !== 1 && st !== 3) { openPanel(true); $("musicHint").hidden = false; }
-    }, 2800);
+    }, 3000);
   }
+  /* Lần chạm, bấm phím đầu tiên ở bất kỳ đâu trên trang sẽ bật nhạc nếu tự phát bị chặn */
+  function kick(e) {
+    if (e && e.target && e.target.closest && e.target.closest("#music, #gateOpen")) return;
+    if (music.want && !music.started) playMusic();
+  }
+  ["pointerdown", "keydown", "touchend"].forEach((ev) => document.addEventListener(ev, kick, { passive: true }));
   function nextTrack() {
     music.cur = (music.cur + 1) % TRACKS.length;
     musicUI(false);
@@ -352,11 +362,11 @@
   window.onYouTubeIframeAPIReady = function () {
     music.player = new YT.Player("ytplayer", {
       width: 240, height: 135, videoId: TRACKS[0].id,
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, autoplay: 1 },
       events: {
-        onReady() { music.ready = true; music.box.hidden = false; musicUI(false); if (music.want) playMusic(); },
+        onReady() { music.ready = true; music.box.hidden = false; musicUI(false); playMusic(true); },
         onStateChange(e) {
-          if (e.data === 1) { music.errors = 0; $("musicHint").hidden = true; musicUI(true); }
+          if (e.data === 1) { music.errors = 0; music.started = true; $("musicHint").hidden = true; musicUI(true); }
           else if (e.data === 2) musicUI(false);
           else if (e.data === 0) nextTrack();
         },
@@ -381,13 +391,12 @@
   /* ---------- màn chào ---------- */
   const gate = $("gate");
   document.body.style.overflow = "hidden";
-  function closeGate(withMusic) {
+  function closeGate() {
     gate.classList.add("is-closed");
     document.body.style.overflow = "";
-    if (withMusic) playMusic();
+    if (!music.started) playMusic();
   }
-  $("gateOpen").addEventListener("click", () => closeGate(true));
-  $("gateSkip").addEventListener("click", () => closeGate(false));
+  $("gateOpen").addEventListener("click", closeGate);
   $("gateOpen").focus();
 
   syncXh();
